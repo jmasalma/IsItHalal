@@ -1,0 +1,866 @@
+[
+  {
+    "id": "pork_swine",
+    "primaryName": "Pork & Swine Meat",
+    "eNumber": null,
+    "aliases": [
+      "pork",
+      "swine",
+      "bacon",
+      "ham",
+      "prosciutto",
+      "pancetta",
+      "pork fat",
+      "pork belly",
+      "pork rind",
+      "pork rinds",
+      "cracklings",
+      "hog",
+      "pig",
+      "boar",
+      "gammon",
+      "jamon",
+      "chorizo",
+      "mortadella",
+      "salame",
+      "salami",
+      "pepperoni",
+      "capicola"
+    ],
+    "status": "HARAM",
+    "category": "Animal Origin",
+    "shortReason": "Pork and all swine-derived meats or cured cuts are strictly prohibited in Islam.",
+    "whatToCheck": "Avoid unless explicitly labeled as 100% Halal-certified beef, turkey, or plant-based (e.g., turkey bacon, vegan pepperoni)."
+  },
+  {
+    "id": "lard",
+    "primaryName": "Lard",
+    "eNumber": null,
+    "aliases": [
+      "lard",
+      "rendered pork fat",
+      "pork lard",
+      "leaf lard",
+      "manteca"
+    ],
+    "status": "HARAM",
+    "category": "Fats & Oils",
+    "shortReason": "Lard is rendered fat obtained directly from pigs, commonly used in tortillas, refried beans, and baked pastries.",
+    "whatToCheck": "Choose products made with 100% vegetable oil, olive oil, butter, or certified Halal shortening."
+  },
+  {
+    "id": "porcine_gelatin",
+    "primaryName": "Porcine Gelatin",
+    "eNumber": null,
+    "aliases": [
+      "porcine gelatin",
+      "pork gelatin",
+      "pig gelatin",
+      "swine gelatin",
+      "porcine collagen"
+    ],
+    "status": "HARAM",
+    "category": "Gelling Agents",
+    "shortReason": "Porcine gelatin is extracted from pig skin and bones and is unambiguously Haram.",
+    "whatToCheck": "Look for Halal-certified beef gelatin, fish gelatin, agar-agar, pectin, or carrageenan alternatives."
+  },
+  {
+    "id": "porcine_pepsin",
+    "primaryName": "Porcine Pepsin & Enzymes",
+    "eNumber": null,
+    "aliases": [
+      "porcine pepsin",
+      "pork pepsin",
+      "porcine lipase",
+      "porcine enzymes",
+      "porcine rennet",
+      "pig enzyme"
+    ],
+    "status": "HARAM",
+    "category": "Enzymes",
+    "shortReason": "Enzymes or pepsin derived from pig stomach lining are prohibited.",
+    "whatToCheck": "Select cheeses or supplements labeled with microbial, vegetable, or certified Halal enzymes."
+  },
+  {
+    "id": "carmine_e120",
+    "primaryName": "Carmine / Cochineal",
+    "eNumber": "E120",
+    "aliases": [
+      "e120",
+      "carmine",
+      "cochineal",
+      "cochineal extract",
+      "carminic acid",
+      "crimson lake",
+      "natural red 4",
+      "ci 75470"
+    ],
+    "status": "HARAM",
+    "category": "Food Colorings",
+    "shortReason": "Carmine (E120) is a bright red pigment extracted by crushing female cochineal scale insects.",
+    "whatToCheck": "Look for plant-based red colors such as beet juice, anthocyanins (E163), lycopene (E160d), or paprika extract."
+  },
+  {
+    "id": "l_cysteine_e920",
+    "primaryName": "L-Cysteine",
+    "eNumber": "E920",
+    "aliases": [
+      "e920",
+      "e921",
+      "l-cysteine",
+      "l cysteine",
+      "cysteine",
+      "l-cysteine hydrochloride",
+      "l-cysteine monohydrochloride",
+      "l-cystine"
+    ],
+    "status": "HARAM",
+    "category": "Dough Conditioners",
+    "shortReason": "L-Cysteine (E920/E921) is frequently manufactured from human hair, hog bristles, or duck feathers unless explicitly fermented from plants.",
+    "whatToCheck": "Verify with the manufacturer that it is bio-fermented/plant-derived, or check for reliable Vegan certification."
+  },
+  {
+    "id": "ethyl_alcohol",
+    "primaryName": "Ethyl Alcohol / Ethanol",
+    "eNumber": "E1510",
+    "aliases": [
+      "e1510",
+      "ethyl alcohol",
+      "ethanol",
+      "grain alcohol",
+      "neutral spirits",
+      "cane alcohol",
+      "rectified spirit",
+      "potable alcohol"
+    ],
+    "status": "HARAM",
+    "category": "Alcohol & Spirits",
+    "shortReason": "Intoxicating ethyl alcohol added directly as an ingredient or solvent is prohibited.",
+    "whatToCheck": "Choose alcohol-free alternatives. Note: sugar alcohols like sorbitol or xylitol are not intoxicating ethanol."
+  },
+  {
+    "id": "alcoholic_beverages",
+    "primaryName": "Wine, Beer & Liquor",
+    "eNumber": null,
+    "aliases": [
+      "wine",
+      "red wine",
+      "white wine",
+      "cooking wine",
+      "sherry",
+      "marsala",
+      "port wine",
+      "champagne",
+      "prosecco",
+      "sake",
+      "mirin",
+      "beer",
+      "ale",
+      "lager",
+      "stout",
+      "hard cider",
+      "rum",
+      "bourbon",
+      "whiskey",
+      "whisky",
+      "brandy",
+      "cognac",
+      "vodka",
+      "gin",
+      "tequila",
+      "liqueur",
+      "amaretto",
+      "kahlua",
+      "grand marnier",
+      "kirsch",
+      "vermouth",
+      "rice wine"
+    ],
+    "status": "HARAM",
+    "category": "Alcohol & Spirits",
+    "shortReason": "Alcoholic drinks used in sauces, chocolates, marinades, or glazes are prohibited, even after cooking.",
+    "whatToCheck": "Look for non-alcoholic versions (e.g., dealcoholized cooking substitutes certified Halal) or omit sauces made with wine/mirin."
+  },
+  {
+    "id": "vanilla_extract",
+    "primaryName": "Vanilla Extract (Alcohol Base)",
+    "eNumber": null,
+    "aliases": [
+      "vanilla extract",
+      "pure vanilla extract",
+      "madagascar vanilla extract",
+      "bourbon vanilla extract"
+    ],
+    "status": "HARAM",
+    "category": "Flavor Extracts",
+    "shortReason": "Standard North American vanilla extract contains at least 35% ethyl alcohol by volume as the extraction carrier.",
+    "whatToCheck": "Look for 'Alcohol-Free Vanilla Extract' (glycerin-based), vanilla bean paste without alcohol, or ground vanilla bean powder."
+  },
+  {
+    "id": "shellac_e904",
+    "primaryName": "Shellac / Confectioner's Glaze",
+    "eNumber": "E904",
+    "aliases": [
+      "e904",
+      "shellac",
+      "confectioner's glaze",
+      "confectioners glaze",
+      "confectioner glaze",
+      "resinous glaze",
+      "lac resin",
+      "food glaze",
+      "candy glaze",
+      "pharmaceutical glaze"
+    ],
+    "status": "HARAM",
+    "category": "Glazing Agents",
+    "shortReason": "Shellac (E904) is a resin secreted by the lac insect, commonly mixed with ethanol to coat glossy candies and pills.",
+    "whatToCheck": "Many scholars classify insect secretions and alcohol-carried shellac as Haram or strongly avoided. Choose carnauba wax (E903) coated candies."
+  },
+  {
+    "id": "blood_plasma",
+    "primaryName": "Blood & Blood Plasma",
+    "eNumber": null,
+    "aliases": [
+      "blood",
+      "blood plasma",
+      "dried blood",
+      "porcine plasma",
+      "bovine plasma",
+      "black pudding",
+      "blood sausage",
+      "hemoglobin"
+    ],
+    "status": "HARAM",
+    "category": "Animal Origin",
+    "shortReason": "Flowing or extracted animal blood and blood plasma proteins are strictly prohibited in Islamic dietary law.",
+    "whatToCheck": "Avoid meat binders or sausages listing plasma protein or hemoglobin."
+  },
+  {
+    "id": "bone_phosphate_e542",
+    "primaryName": "Edible Bone Phosphate",
+    "eNumber": "E542",
+    "aliases": [
+      "e542",
+      "bone phosphate",
+      "edible bone phosphate",
+      "bone meal"
+    ],
+    "status": "HARAM",
+    "category": "Anti-Caking Agents",
+    "shortReason": "E542 is derived from steamed animal bones, typically from non-Halal or mixed livestock sources.",
+    "whatToCheck": "Look for purely mineral calcium phosphate (E341) or plant-certified mineral supplements."
+  },
+  {
+    "id": "gelatin_e441",
+    "primaryName": "Gelatin (Unspecified Source)",
+    "eNumber": "E441",
+    "aliases": [
+      "e441",
+      "gelatin",
+      "gelatine",
+      "hydrolyzed gelatin",
+      "gelatin capsule",
+      "softgel"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Gelling Agents",
+    "shortReason": "Unless stated as Halal beef, fish, or vegan, commercial gelatin in North America is predominantly derived from pig skin or non-Halal cattle.",
+    "whatToCheck": "Check for a Halal symbol, 'Fish Gelatin', 'Agar', 'Pectin', or Vegan certification. Note: Kosher gelatin may still be non-Halal if from non-zabiha cattle or fish-skin variants vary."
+  },
+  {
+    "id": "mono_diglycerides_e471",
+    "primaryName": "Mono- and Diglycerides",
+    "eNumber": "E471",
+    "aliases": [
+      "e471",
+      "mono- and diglycerides",
+      "mono and diglycerides",
+      "mono & diglycerides",
+      "mono-diglycerides",
+      "monoglycerides",
+      "diglycerides",
+      "mono- and diglycerides of fatty acids",
+      "mono and diglycerides of fatty acids",
+      "glyceryl monostearate",
+      "glyceryl distearate"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "E471 emulsifiers can be synthesized from either plant oils or animal fats (including pork lard or beef tallow).",
+    "whatToCheck": "Look for a Kosher Pareve symbol (OU, OK, COR), 'Vegan' label, or contact the manufacturer to confirm 100% vegetable origin."
+  },
+  {
+    "id": "esters_mono_diglycerides_e472",
+    "primaryName": "Esters of Mono- & Diglycerides",
+    "eNumber": "E472a–E472f",
+    "aliases": [
+      "e472",
+      "e472a",
+      "e472b",
+      "e472c",
+      "e472d",
+      "e472e",
+      "e472f",
+      "datem",
+      "diacetyl tartaric acid esters of mono- and diglycerides",
+      "diacetyl tartaric acid esters of monoglycerides",
+      "acetylated monoglycerides",
+      "lactylated monoglycerides",
+      "citric acid esters of mono- and diglycerides"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "E472 series bread improvers and emulsifiers (such as DATEM) use fatty acids that may come from animal or vegetable fats.",
+    "whatToCheck": "Verify with a Vegan label, Kosher Pareve certification, or manufacturer confirmation of plant-based fatty acids."
+  },
+  {
+    "id": "glycerin_e422",
+    "primaryName": "Glycerin / Glycerol",
+    "eNumber": "E422",
+    "aliases": [
+      "e422",
+      "glycerin",
+      "glycerine",
+      "glycerol"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Humectants & Solvents",
+    "shortReason": "Glycerin can be produced from vegetable oils, petroleum, or animal fats (tallow/lard).",
+    "whatToCheck": "Look for 'Vegetable Glycerin', a Vegan seal, or Kosher Pareve certification."
+  },
+  {
+    "id": "magnesium_stearate_e470b",
+    "primaryName": "Magnesium & Calcium Stearate",
+    "eNumber": "E470b",
+    "aliases": [
+      "e470b",
+      "e470a",
+      "e470",
+      "magnesium stearate",
+      "calcium stearate",
+      "sodium stearate",
+      "potassium stearate",
+      "stearates"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Anti-Caking & Tablets",
+    "shortReason": "Stearate salts are made using stearic acid, which can be derived from beef/pork fat or palm/vegetable oils.",
+    "whatToCheck": "Check for 'Vegetable Magnesium Stearate', Vegan certification, or contact the supplement/food brand."
+  },
+  {
+    "id": "stearic_acid_e570",
+    "primaryName": "Stearic Acid",
+    "eNumber": "E570",
+    "aliases": [
+      "e570",
+      "stearic acid",
+      "octadecanoic acid",
+      "fatty acids"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Fatty Acids",
+    "shortReason": "Stearic acid (E570) is a saturated fatty acid commonly extracted from either animal tallow/lard or plant oils.",
+    "whatToCheck": "Confirm plant/vegetable source via Vegan label, Kosher Pareve mark, or manufacturer inquiry."
+  },
+  {
+    "id": "polysorbates_e432_e436",
+    "primaryName": "Polysorbate 60 / 80 / 65",
+    "eNumber": "E433 / E435",
+    "aliases": [
+      "e432",
+      "e433",
+      "e434",
+      "e435",
+      "e436",
+      "polysorbate 20",
+      "polysorbate 40",
+      "polysorbate 60",
+      "polysorbate 65",
+      "polysorbate 80",
+      "polyoxyethylene sorbitan"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "Polysorbates contain oleic or stearic fatty acid chains that may originate from animal fat unless specified vegetable.",
+    "whatToCheck": "Look for Kosher Pareve or Vegan markings, or confirm synthetic/vegetable fatty acid origin."
+  },
+  {
+    "id": "sorbitan_esters_e491_e495",
+    "primaryName": "Sorbitan Esters (Span)",
+    "eNumber": "E491–E495",
+    "aliases": [
+      "e491",
+      "e492",
+      "e493",
+      "e494",
+      "e495",
+      "sorbitan monostearate",
+      "sorbitan tristearate",
+      "sorbitan monolaurate",
+      "sorbitan monooleate",
+      "sorbitan monopalmitate"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "Sorbitan fatty acid esters (commonly in chocolate and yeast) may use animal-derived stearic or palmitic acids.",
+    "whatToCheck": "Check for Vegan certification or Kosher Pareve status to rule out animal fat."
+  },
+  {
+    "id": "rennet",
+    "primaryName": "Rennet (Unspecified Source)",
+    "eNumber": null,
+    "aliases": [
+      "rennet",
+      "animal rennet",
+      "calf rennet",
+      "chymosin",
+      "rennin"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Enzymes & Dairy",
+    "shortReason": "Traditional rennet is extracted from the stomach lining of calves or other animals that may not be Halal-slaughtered.",
+    "whatToCheck": "Look for 'Microbial Rennet', 'Vegetable Rennet', 'Vegetarian Cheese', or Halal/Kosher cheese certification."
+  },
+  {
+    "id": "enzymes_unspecified",
+    "primaryName": "Enzymes / Lipase / Pepsin",
+    "eNumber": null,
+    "aliases": [
+      "enzymes",
+      "enzyme",
+      "animal enzymes",
+      "lipase",
+      "pepsin",
+      "protease",
+      "pancreatin",
+      "trypsin",
+      "chymotrypsin",
+      "milk-clotting enzymes",
+      "dairy enzymes"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Enzymes & Dairy",
+    "shortReason": "Unspecified enzymes in cheese, baked goods, and sauces may be animal-derived (calf or pig) rather than microbial.",
+    "whatToCheck": "Check if the label states 'Microbial Enzymes', 'Vegetable Enzymes', or carries a Kosher/Vegetarian/Halal symbol."
+  },
+  {
+    "id": "whey",
+    "primaryName": "Whey & Whey Protein",
+    "eNumber": null,
+    "aliases": [
+      "whey",
+      "whey powder",
+      "sweet whey",
+      "whey protein",
+      "whey protein concentrate",
+      "whey protein isolate",
+      "reduced lactose whey",
+      "demineralized whey",
+      "whey solids"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Dairy Byproducts",
+    "shortReason": "Whey is a liquid byproduct of cheese-making and may carry residual enzymes from animal rennet unless microbial rennet was used.",
+    "whatToCheck": "Check for Kosher (OU-D / COR-D), Halal certification, or confirm with the brand that microbial/non-animal enzymes were used."
+  },
+  {
+    "id": "cheese_cultures",
+    "primaryName": "Cheese & Cheese Cultures",
+    "eNumber": null,
+    "aliases": [
+      "cheese",
+      "cheddar cheese",
+      "parmesan cheese",
+      "mozzarella cheese",
+      "romano cheese",
+      "feta cheese",
+      "cheese cultures",
+      "cheese powder",
+      "cheese seasoning",
+      "enzyme modified cheese"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Dairy & Cheese",
+    "shortReason": "In North America, aged cheeses (especially Parmesan, Romano, Cheddar) often use calf or porcine-derived enzymes/lipase.",
+    "whatToCheck": "Look for Halal certification, Kosher Dairy (ensures non-porcine & microbial/kosher enzymes), or 'Made with Microbial Enzymes'."
+  },
+  {
+    "id": "natural_flavors",
+    "primaryName": "Natural Flavors",
+    "eNumber": null,
+    "aliases": [
+      "natural flavors",
+      "natural flavor",
+      "natural flavour",
+      "natural flavours",
+      "natural flavoring",
+      "natural flavouring",
+      "natural and artificial flavors",
+      "natural & artificial flavors",
+      "natural and artificial flavor",
+      "natural smoke flavor"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Flavorings",
+    "shortReason": "'Natural flavors' is an umbrella term that may include ethyl alcohol solvents or animal-derived extracts (meat/dairy/castoreum).",
+    "whatToCheck": "Check for Halal or Vegan certification, or contact the manufacturer to confirm no meat/pork derivatives or alcohol carriers remain."
+  },
+  {
+    "id": "artificial_flavors",
+    "primaryName": "Artificial Flavors",
+    "eNumber": null,
+    "aliases": [
+      "artificial flavors",
+      "artificial flavor",
+      "artificial flavour",
+      "artificial flavoring",
+      "artificial flavouring"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Flavorings",
+    "shortReason": "While synthetic aroma compounds are typically non-animal, flavor houses sometimes use ethyl alcohol as a carrier solvent.",
+    "whatToCheck": "Check with the manufacturer if alcohol carriers are absent or look for Halal/Kosher certification."
+  },
+  {
+    "id": "shortening_animal_fat",
+    "primaryName": "Shortening / Animal Fat",
+    "eNumber": null,
+    "aliases": [
+      "shortening",
+      "animal shortening",
+      "animal fat",
+      "animal fats",
+      "vegetable and animal shortening",
+      "meat fat",
+      "drippings",
+      "suet",
+      "tallow",
+      "beef tallow",
+      "beef fat",
+      "chicken fat",
+      "schmaltz",
+      "duck fat"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Fats & Oils",
+    "shortReason": "Unspecified shortening or animal fats (tallow, suet, chicken/beef fat) may come from pork or non-Halal slaughtered animals.",
+    "whatToCheck": "Verify it specifies '100% Vegetable Shortening' or carries Halal/Vegan certification."
+  },
+  {
+    "id": "broth_stock",
+    "primaryName": "Broth, Stock & Meat Extract",
+    "eNumber": null,
+    "aliases": [
+      "broth",
+      "stock",
+      "meat broth",
+      "beef broth",
+      "beef stock",
+      "chicken broth",
+      "chicken stock",
+      "bone broth",
+      "meat extract",
+      "beef extract",
+      "chicken extract",
+      "bouillon",
+      "consomme"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Meat & Poultry",
+    "shortReason": "Animal broths, stocks, and bouillon cubes require Halal-certified slaughter; otherwise they are non-Halal.",
+    "whatToCheck": "Use only Halal-certified broths or replace with 100% vegetable broth/stock."
+  },
+  {
+    "id": "non_certified_meat",
+    "primaryName": "Unspecified Meat / Poultry",
+    "eNumber": null,
+    "aliases": [
+      "beef",
+      "chicken",
+      "turkey",
+      "lamb",
+      "veal",
+      "duck",
+      "goose",
+      "venison",
+      "mechanically separated chicken",
+      "mechanically separated turkey",
+      "meat"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Meat & Poultry",
+    "shortReason": "Land animals and poultry must be slaughtered according to Islamic (Zabiha) requirements to be Halal.",
+    "whatToCheck": "Confirm a trusted Halal certification logo on the package before consuming."
+  },
+  {
+    "id": "lecithin_e322",
+    "primaryName": "Lecithin (Unspecified)",
+    "eNumber": "E322",
+    "aliases": [
+      "e322",
+      "lecithin",
+      "egg lecithin",
+      "animal lecithin",
+      "phospholipids"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "Lecithin is usually made from soy or sunflower (Halal), though unspecified lecithin can occasionally come from eggs or animal sources.",
+    "whatToCheck": "If the label explicitly says 'Soy Lecithin' or 'Sunflower Lecithin', it is plant-derived. Otherwise verify plant origin."
+  },
+  {
+    "id": "vitamin_d3",
+    "primaryName": "Vitamin D3 (Cholecalciferol)",
+    "eNumber": null,
+    "aliases": [
+      "vitamin d3",
+      "cholecalciferol",
+      "vitamin d-3"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Vitamins & Fortification",
+    "shortReason": "Vitamin D3 is commonly extracted from sheep's wool lanolin (often accepted, though sometimes carrier-coated with gelatin) or fish oil.",
+    "whatToCheck": "Check if encapsulated in gelatin or alcohol, or look for plant/lichen-based Vegan Vitamin D3."
+  },
+  {
+    "id": "collagen",
+    "primaryName": "Collagen / Hydrolyzed Collagen",
+    "eNumber": null,
+    "aliases": [
+      "collagen",
+      "hydrolyzed collagen",
+      "collagen peptides",
+      "bovine collagen",
+      "marine collagen",
+      "fish collagen"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Proteins & Supplements",
+    "shortReason": "Collagen is extracted from animal skin, hides, or bones (often porcine or non-Halal bovine) unless explicitly marine or Halal-certified.",
+    "whatToCheck": "Look for Halal-certified beef collagen or 100% pure marine/fish collagen (check capsule shell too)."
+  },
+  {
+    "id": "casein_caseinate",
+    "primaryName": "Casein & Caseinates",
+    "eNumber": null,
+    "aliases": [
+      "casein",
+      "caseinate",
+      "sodium caseinate",
+      "calcium caseinate",
+      "potassium caseinate",
+      "rennet casein",
+      "milk protein"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Dairy Proteins",
+    "shortReason": "Acid casein is dairy-derived, whereas 'rennet casein' is coagulated using animal or microbial rennet.",
+    "whatToCheck": "Check for Kosher Dairy (OU-D / OK-D) or confirm acid/microbial coagulation."
+  },
+  {
+    "id": "calcium_stearoyl_lactylate_e481_e482",
+    "primaryName": "Sodium / Calcium Stearoyl Lactylate",
+    "eNumber": "E481 / E482",
+    "aliases": [
+      "e481",
+      "e482",
+      "sodium stearoyl lactylate",
+      "calcium stearoyl lactylate",
+      "sodium stearoyl-2-lactylate"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Dough Conditioners",
+    "shortReason": "Commonly found in North American bread and buns; uses stearic acid which may be vegetable or animal-derived.",
+    "whatToCheck": "Look for a Kosher Pareve or Vegan symbol on the bread/bakery packaging."
+  },
+  {
+    "id": "pgpr_e476",
+    "primaryName": "Polyglycerol Polyricinoleate (PGPR)",
+    "eNumber": "E476",
+    "aliases": [
+      "e476",
+      "e475",
+      "pgpr",
+      "polyglycerol polyricinoleate",
+      "polyglycerol esters of fatty acids"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "E476 (PGPR) is usually derived from castor oil and glycerol, though the glycerol/fatty acid portion (E475) can have animal origin.",
+    "whatToCheck": "Check chocolate or bakery packaging for Vegan or Kosher Pareve confirmation."
+  },
+  {
+    "id": "sucrose_esters_e473_e474",
+    "primaryName": "Sucrose Esters of Fatty Acids",
+    "eNumber": "E473 / E474",
+    "aliases": [
+      "e473",
+      "e474",
+      "sucrose esters",
+      "sucrose esters of fatty acids",
+      "sucroglycerides",
+      "sugar esters"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "Made by reacting sugar with fatty acids that can originate from palm/plant oils or animal tallow/lard.",
+    "whatToCheck": "Confirm plant oil origin via Vegan or Kosher Pareve markings."
+  },
+  {
+    "id": "propylene_glycol_monostearate_e477",
+    "primaryName": "Propylene Glycol Esters",
+    "eNumber": "E477",
+    "aliases": [
+      "e477",
+      "propylene glycol monostearate",
+      "propylene glycol esters of fatty acids",
+      "pgms"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "E477 combines propylene glycol with stearic/fatty acids that may come from either animal or vegetable sources.",
+    "whatToCheck": "Look for Kosher Pareve, Vegan, or manufacturer confirmation of plant-based fatty acids."
+  },
+  {
+    "id": "beeswax_e901",
+    "primaryName": "Beeswax",
+    "eNumber": "E901",
+    "aliases": [
+      "e901",
+      "beeswax",
+      "white beeswax",
+      "yellow beeswax",
+      "cera alba"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Glazing Agents",
+    "shortReason": "Beeswax is produced by honeybees (generally considered Halal by most scholars, though occasionally mixed or carried with questionable glazes).",
+    "whatToCheck": "Verify no shellac (E904) or alcohol carrier is paired with the glaze."
+  },
+  {
+    "id": "taurine",
+    "primaryName": "Taurine",
+    "eNumber": null,
+    "aliases": [
+      "taurine",
+      "l-taurine"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Amino Acids",
+    "shortReason": "Modern energy drink taurine is almost always synthetic, though historically it could be isolated from ox bile.",
+    "whatToCheck": "Confirm synthetic/vegan production (most major energy drink brands are synthetic)."
+  },
+  {
+    "id": "soy_sauce_fermented",
+    "primaryName": "Soy Sauce / Tamari (Fermented)",
+    "eNumber": null,
+    "aliases": [
+      "soy sauce",
+      "shoyu",
+      "tamari"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Fermented Condiments",
+    "shortReason": "Traditionally brewed soy sauce naturally develops around 1.5–2% ethanol during fermentation or may have alcohol added as a preservative.",
+    "whatToCheck": "Look for Halal-certified soy sauce or alcohol-free brewed soy sauce."
+  },
+  {
+    "id": "wine_vinegar",
+    "primaryName": "Wine / Balsamic Vinegar",
+    "eNumber": null,
+    "aliases": [
+      "wine vinegar",
+      "red wine vinegar",
+      "white wine vinegar",
+      "balsamic vinegar",
+      "sherry vinegar",
+      "champagne vinegar",
+      "rice wine vinegar"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Vinegars",
+    "shortReason": "Fully fermented vinegar is considered Halal in Islamic jurisprudence, though some brands blend in unfermented wine/grape must for sweetness.",
+    "whatToCheck": "Ensure ingredients do not list added wine or grape must after vinegar fermentation; plain distilled/apple cider vinegar is unambiguous."
+  },
+  {
+    "id": "worcestershire_anchovies",
+    "primaryName": "Worcestershire Sauce",
+    "eNumber": null,
+    "aliases": [
+      "worcestershire",
+      "worcestershire sauce"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Condiments",
+    "shortReason": "Often contains anchovies (permissible seafood for most scholars) along with vinegar or occasionally wine/spirit vinegar.",
+    "whatToCheck": "Check the sub-ingredients list on the bottle to verify no added wine or alcohol."
+  },
+  {
+    "id": "triacetin_e1518",
+    "primaryName": "Triacetin",
+    "eNumber": "E1518",
+    "aliases": [
+      "e1518",
+      "triacetin",
+      "glyceryl triacetate"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Solvents & Carriers",
+    "shortReason": "Triacetin is synthesized from glycerol and acetic acid; the glycerol base may be vegetable or animal-derived.",
+    "whatToCheck": "Verify plant-derived glycerol via Vegan or Kosher Pareve certification."
+  },
+  {
+    "id": "vitamin_a_palmitate",
+    "primaryName": "Vitamin A Palmitate",
+    "eNumber": null,
+    "aliases": [
+      "vitamin a palmitate",
+      "retinyl palmitate"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Vitamins & Fortification",
+    "shortReason": "Vitamin A palmitate beadlets used in fortified cereals and dairy are sometimes stabilized with gelatin or sourced from fish liver.",
+    "whatToCheck": "Check for Vegan or Kosher Pareve certification on fortified cereals and snacks."
+  },
+  {
+    "id": "fatty_acid_esters_e470_general",
+    "primaryName": "Polyglycerol & Glycol Esters",
+    "eNumber": "E479b / E483",
+    "aliases": [
+      "e479b",
+      "e483",
+      "stearyl tartrate",
+      "thermally oxidized soya bean oil"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Emulsifiers",
+    "shortReason": "These specialty baking emulsifiers incorporate fatty acids whose source (plant vs. animal) is not clear from the E-number alone.",
+    "whatToCheck": "Look for Vegan or Kosher Pareve labeling or verify with the producer."
+  },
+  {
+    "id": "isinglass",
+    "primaryName": "Isinglass",
+    "eNumber": null,
+    "aliases": [
+      "isinglass"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Clarifying Agents",
+    "shortReason": "Isinglass is collagen obtained from fish swim bladders; though fish-based, some scholars check if alcohol processing was involved.",
+    "whatToCheck": "Verify it is not paired with alcoholic beverages or wine clarification."
+  },
+  {
+    "id": "squalene",
+    "primaryName": "Squalene / Squalane",
+    "eNumber": null,
+    "aliases": [
+      "squalene",
+      "squalane"
+    ],
+    "status": "MUSHBOOH",
+    "category": "Lipids & Supplements",
+    "shortReason": "Can be sourced from olive oil/sugarcane (Halal) or deep-sea shark liver oil.",
+    "whatToCheck": "Check for plant-derived / olive-derived labeling."
+  }
+]

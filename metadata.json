@@ -1,0 +1,6 @@
+{
+  "name": "IsItHalal",
+  "description": "100% offline food ingredient OCR and GS1 barcode origin scanner for Muslims.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
