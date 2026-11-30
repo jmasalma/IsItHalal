@@ -8,13 +8,13 @@ object Gs1PrefixLookup {
 
   private val ranges =
     listOf(
-      PrefixRange(0, 19, "United States (GS1 US / UPC-A)"),
+      PrefixRange(0, 19, "United States / Canada (GS1 North America)"),
       PrefixRange(20, 29, "In-Store / Restricted Circulation"),
-      PrefixRange(30, 39, "United States (GS1 US)"),
+      PrefixRange(30, 39, "United States / Canada (GS1 North America)"),
       PrefixRange(40, 49, "In-Store / Restricted Circulation"),
       PrefixRange(50, 59, "Coupons (USA / Canada)"),
-      PrefixRange(60, 99, "United States & Canada"),
-      PrefixRange(100, 139, "United States"),
+      PrefixRange(60, 99, "United States & Canada (GS1 North America)"),
+      PrefixRange(100, 139, "United States / Canada (GS1 North America)"),
       PrefixRange(200, 299, "In-Store / Variable Weight Items"),
       PrefixRange(300, 379, "France & Monaco"),
       PrefixRange(380, 380, "Bulgaria"),
@@ -94,7 +94,7 @@ object Gs1PrefixLookup {
       PrefixRange(745, 745, "Panama"),
       PrefixRange(746, 746, "Dominican Republic"),
       PrefixRange(750, 750, "Mexico"),
-      PrefixRange(754, 755, "Canada"),
+      PrefixRange(754, 755, "Canada (GS1 Canada)"),
       PrefixRange(759, 759, "Venezuela"),
       PrefixRange(760, 769, "Switzerland & Liechtenstein"),
       PrefixRange(770, 771, "Colombia"),
@@ -146,7 +146,6 @@ object Gs1PrefixLookup {
         12 -> (detectedFormatLabel ?: "UPC-A") to "0$digitsOnly"
         13 -> (detectedFormatLabel ?: "EAN-13") to digitsOnly
         8 -> {
-          // EAN-8 prefixes use the leading 3 digits as GS1 prefix; UPC-E starts with 0/1
           val label = detectedFormatLabel ?: "EAN-8 / UPC-E"
           val padded = if (label.contains("UPC-E", ignoreCase = true)) "0$digitsOnly" else digitsOnly
           label to padded
@@ -162,12 +161,20 @@ object Gs1PrefixLookup {
       ranges.firstOrNull { prefixNum in it.start..it.end }?.region
         ?: "Unassigned / International GS1 Prefix"
 
+    val note =
+      if (prefixNum in 0..19 || prefixNum in 30..39 || prefixNum in 60..139) {
+        "GS1 North America prefixes (000–139) are used by both U.S. and Canadian companies and indicate where the barcode was registered, not necessarily where the product was manufactured."
+      } else {
+        "GS1 barcode prefix indicates where the company registered the barcode, not necessarily where the product was manufactured."
+      }
+
     return BarcodeOriginResult(
       rawCode = digitsOnly,
       normalizedEan13 = normalized13,
       formatLabel = formatLabel,
       prefix3 = prefix3,
       regionName = "$matchedRegion (Prefix $prefix3)",
+      note = note,
     )
   }
 }

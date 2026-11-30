@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -86,6 +87,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -162,7 +164,10 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+              modifier = Modifier.weight(1f).padding(end = 8.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
               Surface(
                 color = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.small,
@@ -211,6 +216,8 @@ fun HomeScreen(
                   text = "100% Offline",
                   style = MaterialTheme.typography.labelMedium,
                   color = MaterialTheme.colorScheme.onPrimaryContainer,
+                  maxLines = 1,
+                  softWrap = false,
                 )
               }
             }
@@ -227,16 +234,16 @@ fun HomeScreen(
               ),
             modifier = Modifier.fillMaxWidth(),
           ) {
-            Box(modifier = Modifier.fillMaxWidth().height(148.dp)) {
+            Box(modifier = Modifier.fillMaxWidth().heightIn(min = 148.dp)) {
               Image(
                 painter = painterResource(id = R.drawable.img_hero_banner_1796035910128),
                 contentDescription = "Food ingredient label scanning illustration",
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.matchParentSize(),
               )
               Box(
                 modifier =
-                  Modifier.fillMaxSize()
+                  Modifier.matchParentSize()
                     .background(
                       Brush.horizontalGradient(
                         colors =
@@ -249,7 +256,7 @@ fun HomeScreen(
                     )
               )
               Column(
-                modifier = Modifier.fillMaxSize().padding(18.dp),
+                modifier = Modifier.fillMaxWidth().padding(18.dp),
                 verticalArrangement = Arrangement.Center,
               ) {
                 Text(
@@ -333,9 +340,10 @@ fun HomeScreen(
               },
               modifier =
                 Modifier.fillMaxWidth()
-                  .height(64.dp)
+                  .heightIn(min = 64.dp)
                   .minimumInteractiveComponentSize()
                   .testTag("scan_camera_button"),
+              contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
               shape = MaterialTheme.shapes.medium,
               colors =
                 ButtonDefaults.buttonColors(
@@ -378,9 +386,10 @@ fun HomeScreen(
                 },
                 modifier =
                   Modifier.weight(1f)
-                    .height(56.dp)
+                    .heightIn(min = 56.dp)
                     .minimumInteractiveComponentSize()
                     .testTag("pick_gallery_button"),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                 shape = MaterialTheme.shapes.medium,
               ) {
                 Icon(
@@ -392,7 +401,8 @@ fun HomeScreen(
                 Text(
                   text = "Pick Gallery (1–5)",
                   style = MaterialTheme.typography.labelLarge,
-                  maxLines = 1,
+                  maxLines = 2,
+                  textAlign = TextAlign.Center,
                   overflow = TextOverflow.Ellipsis,
                 )
               }
@@ -401,9 +411,10 @@ fun HomeScreen(
                 onClick = { showQuickPasteDialog = true },
                 modifier =
                   Modifier.weight(1f)
-                    .height(56.dp)
+                    .heightIn(min = 56.dp)
                     .minimumInteractiveComponentSize()
                     .testTag("quick_paste_button"),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                 shape = MaterialTheme.shapes.medium,
               ) {
                 Icon(
@@ -415,7 +426,8 @@ fun HomeScreen(
                 Text(
                   text = "Quick Paste",
                   style = MaterialTheme.typography.labelLarge,
-                  maxLines = 1,
+                  maxLines = 2,
+                  textAlign = TextAlign.Center,
                   overflow = TextOverflow.Ellipsis,
                 )
               }
@@ -426,9 +438,10 @@ fun HomeScreen(
               onClick = { showBarcodeDialog = true },
               modifier =
                 Modifier.fillMaxWidth()
-                  .height(48.dp)
+                  .heightIn(min = 48.dp)
                   .minimumInteractiveComponentSize()
                   .testTag("barcode_lookup_button"),
+              contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
               shape = MaterialTheme.shapes.medium,
             ) {
               Icon(
@@ -440,6 +453,7 @@ fun HomeScreen(
               Text(
                 text = "Check Barcode Country Prefix (UPC / EAN-13)",
                 style = MaterialTheme.typography.labelLarge,
+                textAlign = TextAlign.Center,
               )
             }
           }
@@ -457,10 +471,13 @@ fun HomeScreen(
                 text = "Instant Ingredient & E-Number Search",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
               )
               TextButton(
                 onClick = onOpenBrowseDatabase,
-                modifier = Modifier.testTag("browse_database_button"),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                modifier =
+                  Modifier.minimumInteractiveComponentSize().testTag("browse_database_button"),
               ) {
                 Icon(
                   imageVector = Icons.AutoMirrored.Rounded.MenuBook,
@@ -468,7 +485,11 @@ fun HomeScreen(
                   modifier = Modifier.size(16.dp),
                 )
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Browse All (${uiState.totalRulesCount})")
+                Text(
+                  text = "Browse All (${uiState.totalRulesCount})",
+                  maxLines = 1,
+                  softWrap = false,
+                )
               }
             }
 

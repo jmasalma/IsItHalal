@@ -10,6 +10,11 @@ data class BarcodeOriginResult(
     "GS1 barcode prefix indicates where the company registered the barcode, not necessarily where the product was manufactured.",
 )
 
+data class PackageOriginClue(
+  val countryOrRegion: String,
+  val matchedSnippet: String,
+)
+
 data class AnalysisResult(
   val id: String,
   val rawText: String,
@@ -17,6 +22,8 @@ data class AnalysisResult(
   val verdict: OverallVerdict,
   val flaggedIngredients: List<MatchedIngredient>,
   val barcodes: List<BarcodeOriginResult>,
+  val packageOriginClues: List<PackageOriginClue> = emptyList(),
+  val detectedHalalMarkers: List<String> = emptyList(),
   val sourceLabel: String,
   val timestampMs: Long = System.currentTimeMillis(),
 )

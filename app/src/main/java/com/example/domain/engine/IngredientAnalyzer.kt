@@ -26,6 +26,16 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
     }
   }
 
+  private val halalMarkerPatterns =
+    listOf(
+      "IFANCC (Canada)" to Regex("""\bifancc\b"""),
+      "IFANCA" to Regex("""\bifanca\b"""),
+      "Certified Halal" to Regex("""\b(?:certified\s+halal|halal\s+certified|zabiha\s+halal)\b"""),
+      "ISNA Halal" to Regex("""\bisna\b"""),
+      "HMA Halal" to Regex("""\bhma\b"""),
+      "Halal Label" to Regex("""(?<![a-z])halal(?![a-z])"""),
+    )
+
   fun analyze(
     rawText: String,
     barcodes: List<BarcodeOriginResult> = emptyList(),
@@ -48,9 +58,8 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
         label to OcrTextNormalizer.normalize(text)
       }
 
-    val deduplicatedBarcodes =
-      barcodes
-        .distinctBy { it.rawCode }
+    val deduplicatedBarcodes = barcodes.distinctBy { it.rawCode }
+    val packageOriginClues = PackageOriginDetector.detect(sections.map { it.second })
 
     val hasAnyText = normalizedSections.any { it.second.isNotBlank() }
 
@@ -82,8 +91,25 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
         verdict = OverallVerdict.EMPTY_INPUT,
         flaggedIngredients = emptyList(),
         barcodes = deduplicatedBarcodes,
+        packageOriginClues = packageOriginClues,
+        detectedHalalMarkers = emptyList(),
         sourceLabel = sourceLabel,
       )
+    }
+
+    val detectedMarkers = linkedSetOf<String>()
+    for ((_, normalizedText) in normalizedSections) {
+      if (normalizedText.isBlank()) continue
+      for ((label, regex) in halalMarkerPatterns) {
+        if (label == "Halal Label" && detectedMarkers.contains("Certified Halal")) continue
+        val match = regex.find(normalizedText)
+        if (match != null) {
+          val prefix = normalizedText.substring((match.range.first - 10).coerceAtLeast(0), match.range.first).trim()
+          if (!prefix.endsWith("not") && !prefix.endsWith("non")) {
+            detectedMarkers.add(label)
+          }
+        }
+      }
     }
 
     // Map rule.id -> Pair<IngredientRule, LinkedHashSet<String>> for deduplication across photos
@@ -140,6 +166,8 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
       verdict = verdict,
       flaggedIngredients = sorted,
       barcodes = deduplicatedBarcodes,
+      packageOriginClues = packageOriginClues,
+      detectedHalalMarkers = detectedMarkers.toList(),
       sourceLabel = sourceLabel,
     )
   }
@@ -164,20 +192,25 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
     val prefixWindow =
       normalizedText.substring((matchStart - 28).coerceAtLeast(0), matchStart).trim()
     val suffixWindow =
-      normalizedText.substring(matchEnd, (matchEnd + 24).coerceAtMost(normalizedText.length)).trim()
+      normalizedText.substring(matchEnd, (matchEnd + 28).coerceAtMost(normalizedText.length)).trim()
 
-    val hasHalalPrefix = prefixWindow.endsWith("halal") || prefixWindow.endsWith("zabiha")
-    if (hasHalalPrefix && ruleId != "pork_swine" && ruleId != "lard" && ruleId != "porcine_gelatin") {
+    val hasHalalQualifier =
+      prefixWindow.endsWith("halal") ||
+        prefixWindow.endsWith("zabiha") ||
+        suffixWindow.startsWith("halal")
+    if (hasHalalQualifier && ruleId != "pork_swine" && ruleId != "lard" && ruleId != "porcine_gelatin") {
       return true
     }
 
+    val cleanSuffix = suffixWindow.trimStart('(', ':', '-', '/', ' ')
     return when (ruleId) {
       "vanilla_extract" ->
         prefixWindow.endsWith("alcohol-free") ||
           prefixWindow.endsWith("alcohol free") ||
           prefixWindow.endsWith("non-alcoholic") ||
           suffixWindow.startsWith("(alcohol-free") ||
-          suffixWindow.startsWith("(alcohol free")
+          suffixWindow.startsWith("(alcohol free") ||
+          cleanSuffix.startsWith("sans alcool")
       "lecithin_e322" ->
         prefixWindow.endsWith("soy") ||
           prefixWindow.endsWith("soya") ||
@@ -185,7 +218,12 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
           prefixWindow.endsWith("rapeseed") ||
           prefixWindow.endsWith("canola") ||
           prefixWindow.endsWith("vegetable") ||
-          prefixWindow.endsWith("plant")
+          prefixWindow.endsWith("plant") ||
+          cleanSuffix.startsWith("de soya") ||
+          cleanSuffix.startsWith("de soja") ||
+          cleanSuffix.startsWith("de tournesol") ||
+          cleanSuffix.startsWith("de colza") ||
+          cleanSuffix.startsWith("vegetale")
       "glycerin_e422" ->
         prefixWindow.endsWith("vegetable") ||
           prefixWindow.endsWith("plant") ||
@@ -193,20 +231,51 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
           prefixWindow.endsWith("vegan") ||
           prefixWindow.endsWith("palm") ||
           prefixWindow.endsWith("soy") ||
-          prefixWindow.endsWith("coconut")
+          prefixWindow.endsWith("coconut") ||
+          cleanSuffix.startsWith("vegetale")
       "rennet" ->
         prefixWindow.endsWith("microbial") ||
           prefixWindow.endsWith("vegetable") ||
           prefixWindow.endsWith("vegetarian") ||
           prefixWindow.endsWith("fungal") ||
-          prefixWindow.endsWith("plant")
+          prefixWindow.endsWith("plant") ||
+          prefixWindow.endsWith("non-animal") ||
+          prefixWindow.endsWith("non animal") ||
+          prefixWindow.endsWith("animal-free") ||
+          prefixWindow.endsWith("animal free") ||
+          cleanSuffix.startsWith("microbienne") ||
+          cleanSuffix.startsWith("microbien") ||
+          cleanSuffix.startsWith("vegetale") ||
+          cleanSuffix.startsWith("vegetal") ||
+          cleanSuffix.startsWith("fongique") ||
+          cleanSuffix.startsWith("non animale") ||
+          cleanSuffix.startsWith("microbial") ||
+          cleanSuffix.startsWith("vegetable")
       "enzymes_unspecified" ->
         prefixWindow.endsWith("microbial") ||
           prefixWindow.endsWith("vegetable") ||
           prefixWindow.endsWith("vegetarian") ||
           prefixWindow.endsWith("plant") ||
           prefixWindow.endsWith("bacterial") ||
-          prefixWindow.endsWith("fungal")
+          prefixWindow.endsWith("fungal") ||
+          prefixWindow.endsWith("non-animal") ||
+          prefixWindow.endsWith("non animal") ||
+          prefixWindow.endsWith("animal-free") ||
+          prefixWindow.endsWith("animal free") ||
+          cleanSuffix.startsWith("microbienne") ||
+          cleanSuffix.startsWith("microbiennes") ||
+          cleanSuffix.startsWith("microbien") ||
+          cleanSuffix.startsWith("microbiens") ||
+          cleanSuffix.startsWith("vegetale") ||
+          cleanSuffix.startsWith("vegetales") ||
+          cleanSuffix.startsWith("vegetal") ||
+          cleanSuffix.startsWith("vegetaux") ||
+          cleanSuffix.startsWith("fongique") ||
+          cleanSuffix.startsWith("bacterienne") ||
+          cleanSuffix.startsWith("bacterien") ||
+          cleanSuffix.startsWith("non animale") ||
+          cleanSuffix.startsWith("microbial") ||
+          cleanSuffix.startsWith("vegetable")
       "pork_swine" -> {
         val matchedSlice = normalizedText.substring(matchStart, matchEnd)
         if (matchedSlice == "bacon") {
@@ -224,11 +293,15 @@ class IngredientAnalyzer(private val rules: List<IngredientRule>) {
       "gelatin_e441" ->
         prefixWindow.endsWith("fish") ||
           prefixWindow.endsWith("vegan") ||
-          prefixWindow.endsWith("plant")
+          prefixWindow.endsWith("plant") ||
+          suffixWindow.startsWith("de poisson") ||
+          suffixWindow.startsWith("vegetale")
       "shortening_animal_fat" ->
         (prefixWindow.endsWith("vegetable") && !prefixWindow.endsWith("and animal")) ||
           prefixWindow.endsWith("palm") ||
-          prefixWindow.endsWith("coconut")
+          prefixWindow.endsWith("coconut") ||
+          suffixWindow.startsWith("vegetal") ||
+          suffixWindow.startsWith("d'huile vegetale")
       "non_certified_meat" ->
         prefixWindow.endsWith("vegan") ||
           prefixWindow.endsWith("plant-based") ||

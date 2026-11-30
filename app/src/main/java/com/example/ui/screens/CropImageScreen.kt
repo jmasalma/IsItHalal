@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -35,6 +36,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -253,7 +255,11 @@ fun CropImageScreen(
             right = 1f
             bottom = 1f
           },
-          modifier = Modifier.weight(1f).height(50.dp).testTag("reset_crop_button"),
+          modifier =
+            Modifier.weight(1f)
+              .heightIn(min = 50.dp)
+              .minimumInteractiveComponentSize()
+              .testTag("reset_crop_button"),
         ) {
           Icon(Icons.Rounded.Refresh, contentDescription = null)
           Spacer(modifier = Modifier.width(6.dp))
@@ -263,7 +269,11 @@ fun CropImageScreen(
         Button(
           onClick = { onApplyCrop(RectF(left, top, right, bottom)) },
           enabled = !isAnalyzing,
-          modifier = Modifier.weight(1.4f).height(50.dp).testTag("apply_crop_button"),
+          modifier =
+            Modifier.weight(1.4f)
+              .heightIn(min = 50.dp)
+              .minimumInteractiveComponentSize()
+              .testTag("apply_crop_button"),
         ) {
           if (isAnalyzing) {
             CircularProgressIndicator(

@@ -7,6 +7,7 @@ import com.example.data.rules.Gs1PrefixLookup
 import com.example.domain.engine.IngredientAnalyzer
 import com.example.domain.engine.OcrTextNormalizer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -75,6 +76,16 @@ class IngredientAnalyzerTest {
         shortReason = "Swine meat.",
         whatToCheck = "Avoid.",
       ),
+      IngredientRule(
+        id = "enzymes_unspecified",
+        primaryName = "Enzymes / Lipase / Pepsin",
+        eNumber = null,
+        aliases = listOf("enzyme", "enzymes"),
+        status = HalalStatus.MUSHBOOH,
+        category = "Enzymes & Dairy",
+        shortReason = "Unspecified enzymes may be animal-derived.",
+        whatToCheck = "Check for Microbial Enzymes or Halal seal.",
+      ),
     )
 
   private val analyzer = IngredientAnalyzer(sampleRules)
@@ -135,12 +146,54 @@ class IngredientAnalyzerTest {
   }
 
   @Test
+  fun `bilingual Saputo Halloumi label with Enzyme microbienne, IFANCC Halal, and Montreal QC resolves cleanly`() {
+    val labelText =
+      """
+      Ingrédients : Lait pasteurisé, Sel, Culture bactérienne, Chlorure de calcium, Enzyme microbienne, Sorbate de potassium.
+      Ingredients: Pasteurized milk, Salt, Bacterial culture, Calcium chloride, Microbial enzyme, Potassium sorbate.
+      SAPUTO INC.
+      MONTRÉAL, QC H3B 4W5
+      SAPUTO.CA
+      GARDER AU RÉFRIGÉRATEUR / KEEP REFRIGERATED
+      IFANCC HALAL
+      """.trimIndent()
+
+    val barcode = Gs1PrefixLookup.lookup("063549110289", "UPC-A")!!
+    val result =
+      analyzer.analyzeTextBlocks(
+        sections = listOf("Photo 1" to labelText),
+        barcodes = listOf(barcode),
+        sourceLabel = "Camera (1 Photo)",
+      )
+
+    assertEquals(OverallVerdict.NO_FLAGGED_FOUND, result.verdict)
+    assertTrue(result.flaggedIngredients.isEmpty())
+    assertTrue(result.detectedHalalMarkers.contains("IFANCC (Canada)"))
+    assertTrue(result.detectedHalalMarkers.contains("Halal Label"))
+    assertEquals(1, result.packageOriginClues.size)
+    assertTrue(result.packageOriginClues[0].countryOrRegion.contains("Canada"))
+    assertTrue(result.packageOriginClues[0].countryOrRegion.contains("Montreal, QC"))
+    assertTrue(result.barcodes[0].regionName.contains("Canada"))
+    assertTrue(result.barcodes[0].regionName.contains("United States"))
+  }
+
+  @Test
+  fun `unspecified animal enzyme is still flagged Mushbooh while prose 'kept on' does not false-positive as Ontario`() {
+    val result = analyzer.analyze("Ingredients: Milk, Salt, Enzyme. Keep refrigerated on shelf.")
+    assertEquals(OverallVerdict.MUSHBOOH_FOUND, result.verdict)
+    assertEquals(1, result.flaggedIngredients.size)
+    assertEquals("enzymes_unspecified", result.flaggedIngredients[0].rule.id)
+    assertFalse(result.packageOriginClues.any { it.countryOrRegion.contains("Canada") })
+  }
+
+  @Test
   fun `gs1 lookup converts 12-digit UPC-A to 13-digit EAN-13`() {
     val usResult = Gs1PrefixLookup.lookup("049000028904", "UPC-A")
     assertNotNull(usResult)
     assertEquals("0049000028904", usResult!!.normalizedEan13)
     assertEquals("004", usResult.prefix3)
     assertTrue(usResult.regionName.contains("United States"))
+    assertTrue(usResult.regionName.contains("Canada"))
 
     val saudiResult = Gs1PrefixLookup.lookup("6281007001234", "EAN-13")
     assertNotNull(saudiResult)

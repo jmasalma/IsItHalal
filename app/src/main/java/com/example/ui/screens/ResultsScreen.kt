@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AddAPhoto
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
@@ -75,6 +77,7 @@ import com.example.data.model.HalalStatus
 import com.example.data.model.OverallVerdict
 import com.example.ui.components.BarcodeOriginCard
 import com.example.ui.components.IngredientRuleCard
+import com.example.ui.components.PackageOriginCard
 import com.example.ui.theme.LocalSemanticColors
 import com.example.ui.viewmodel.ScannerViewModel
 import com.example.ui.viewmodel.SessionPhoto
@@ -178,10 +181,17 @@ fun ResultsScreen(
           VerdictBannerCard(result = result)
         }
 
-        // 2. Barcode Origin Card(s)
+        // 2. Barcode & Package Origin Card(s)
         if (result.barcodes.isNotEmpty()) {
-          items(result.barcodes, key = { it.rawCode }) { barcode ->
-            BarcodeOriginCard(barcode = barcode)
+          itemsIndexed(result.barcodes, key = { _, b -> b.rawCode }) { index, barcode ->
+            BarcodeOriginCard(
+              barcode = barcode,
+              packageOriginClues = if (index == 0) result.packageOriginClues else emptyList(),
+            )
+          }
+        } else if (result.packageOriginClues.isNotEmpty()) {
+          item {
+            PackageOriginCard(clues = result.packageOriginClues)
           }
         }
 
@@ -237,6 +247,7 @@ fun ResultsScreen(
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VerdictBannerCard(result: AnalysisResult) {
   val semantic = LocalSemanticColors.current
@@ -284,7 +295,7 @@ private fun VerdictBannerCard(result: AnalysisResult) {
             else "NO INGREDIENTS TEXT DETECTED",
           subtitle =
             if (result.barcodes.isNotEmpty())
-              "See the Barcode Origin Check card below. Tap '+ Add Photo' to snap the ingredients label too."
+              "See the Barcode & Origin Check card below. Tap '+ Add Photo' to snap the ingredients label too."
             else
               "OCR could not read text from the image(s). Try cropping closer to the ingredients box or adding a clearer angle.",
           icon = Icons.Rounded.TextFields,
@@ -331,6 +342,41 @@ private fun VerdictBannerCard(result: AnalysisResult) {
           style = MaterialTheme.typography.bodyMedium,
           color = onContainer.copy(alpha = 0.92f),
         )
+        if (result.detectedHalalMarkers.isNotEmpty()) {
+          Spacer(modifier = Modifier.height(10.dp))
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            result.detectedHalalMarkers.forEach { marker ->
+              Surface(
+                color = semantic.halalContainer,
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, semantic.halalAccent.copy(alpha = 0.4f)),
+                modifier = Modifier.testTag("halal_marker_chip"),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.Verified,
+                    contentDescription = null,
+                    tint = semantic.halalAccent,
+                    modifier = Modifier.size(14.dp),
+                  )
+                  Spacer(modifier = Modifier.width(4.dp))
+                  Text(
+                    text = "Label Marking: $marker",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = semantic.onHalalContainer,
+                  )
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

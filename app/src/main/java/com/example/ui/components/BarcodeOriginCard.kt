@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material3.CardDefaults
@@ -27,10 +28,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.model.BarcodeOriginResult
+import com.example.data.model.PackageOriginClue
 
 @Composable
 fun BarcodeOriginCard(
   barcode: BarcodeOriginResult,
+  packageOriginClues: List<PackageOriginClue> = emptyList(),
   modifier: Modifier = Modifier,
 ) {
   OutlinedCard(
@@ -48,7 +51,10 @@ fun BarcodeOriginCard(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+          modifier = Modifier.weight(1f).padding(end = 8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
           Icon(
             imageVector = Icons.Rounded.QrCode2,
             contentDescription = "Barcode origin check",
@@ -57,7 +63,7 @@ fun BarcodeOriginCard(
           )
           Spacer(modifier = Modifier.width(8.dp))
           Text(
-            text = "Barcode Origin Check",
+            text = "Barcode & Origin Check",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
           )
@@ -105,7 +111,12 @@ fun BarcodeOriginCard(
         }
       }
 
-      Spacer(modifier = Modifier.height(12.dp))
+      if (packageOriginClues.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(12.dp))
+        PackageOriginCluesList(clues = packageOriginClues)
+      }
+
+      Spacer(modifier = Modifier.height(10.dp))
 
       Surface(
         color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
@@ -125,7 +136,7 @@ fun BarcodeOriginCard(
           Spacer(modifier = Modifier.width(10.dp))
           Column {
             Text(
-              text = "Likely Country / GS1 Registration Region",
+              text = "GS1 Barcode Registration Region",
               style = MaterialTheme.typography.labelMedium,
               color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
@@ -155,6 +166,86 @@ fun BarcodeOriginCard(
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+      }
+    }
+  }
+}
+
+@Composable
+fun PackageOriginCard(
+  clues: List<PackageOriginClue>,
+  modifier: Modifier = Modifier,
+) {
+  OutlinedCard(
+    modifier = modifier.fillMaxWidth().testTag("package_origin_card"),
+    shape = MaterialTheme.shapes.medium,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
+    colors =
+      CardDefaults.outlinedCardColors(
+        containerColor = MaterialTheme.colorScheme.surface,
+      ),
+  ) {
+    Column(modifier = Modifier.padding(16.dp)) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+          imageVector = Icons.Rounded.LocationOn,
+          contentDescription = "Package origin check",
+          tint = MaterialTheme.colorScheme.primary,
+          modifier = Modifier.size(20.dp),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+          text = "Package Origin Clue",
+          style = MaterialTheme.typography.titleMedium,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+      }
+      Spacer(modifier = Modifier.height(10.dp))
+      PackageOriginCluesList(clues = clues)
+    }
+  }
+}
+
+@Composable
+private fun PackageOriginCluesList(clues: List<PackageOriginClue>) {
+  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    clues.forEach { clue ->
+      Surface(
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier.fillMaxWidth().testTag("package_origin_clue_box"),
+      ) {
+        Row(
+          modifier = Modifier.padding(12.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.LocationOn,
+            contentDescription = "Detected package origin",
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+          )
+          Spacer(modifier = Modifier.width(10.dp))
+          Column {
+            Text(
+              text = "Detected on Package Label",
+              style = MaterialTheme.typography.labelMedium,
+              color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+              text = clue.countryOrRegion,
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+              text = "Matched label text: \"${clue.matchedSnippet}\"",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f),
+            )
+          }
+        }
       }
     }
   }
