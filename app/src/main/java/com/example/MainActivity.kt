@@ -88,6 +88,8 @@ fun IsItHalalApp(viewModel: ScannerViewModel = viewModel()) {
       CameraScanScreen(
         sessionPhotos = uiState.sessionPhotos,
         isAnalyzing = uiState.isAnalyzing,
+        errorMessage = uiState.errorMessage,
+        onClearError = viewModel::clearError,
         onBack = { navController.popBackStack() },
         onCapturedFile = { file ->
           viewModel.addCameraPhotoToSession(file)

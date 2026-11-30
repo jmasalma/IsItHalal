@@ -52,13 +52,26 @@ class OfflineImageAnalyzer {
   }
 
   suspend fun analyzeBitmap(bitmap: Bitmap): OfflineScanOutput = coroutineScope {
-    val inputImage = InputImage.fromBitmap(bitmap, 0)
+    val safeBitmap =
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
+        bitmap.config == Bitmap.Config.HARDWARE
+      ) {
+        bitmap.copy(Bitmap.Config.ARGB_8888, false) ?: bitmap
+      } else {
+        bitmap
+      }
+    val inputImage = InputImage.fromBitmap(safeBitmap, 0)
     val textDeferred = async { runOcr(inputImage) }
     val barcodeDeferred = async { runBarcodeScan(inputImage) }
-    OfflineScanOutput(
-      rawText = textDeferred.await(),
-      barcodes = barcodeDeferred.await(),
-    )
+    val result =
+      OfflineScanOutput(
+        rawText = textDeferred.await(),
+        barcodes = barcodeDeferred.await(),
+      )
+    if (safeBitmap != bitmap) {
+      safeBitmap.recycle()
+    }
+    result
   }
 
   private suspend fun runOcr(inputImage: InputImage): String {
@@ -107,16 +120,23 @@ class OfflineImageAnalyzer {
       if (boundsOptions.outWidth <= 0 || boundsOptions.outHeight <= 0) return@withContext null
 
       val sampleSize = calculateInSampleSize(boundsOptions.outWidth, boundsOptions.outHeight, maxDimension)
-      val decodeOptions = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+      val decodeOptions =
+        BitmapFactory.Options().apply {
+          inSampleSize = sampleSize
+          inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
       val decoded =
         context.contentResolver.openInputStream(uri)?.use { stream ->
           BitmapFactory.decodeStream(stream, null, decodeOptions)
         } ?: return@withContext null
 
       val rotationDegrees =
-        context.contentResolver.openInputStream(uri)?.use { stream ->
-          readExifRotationDegrees(ExifInterface(stream))
-        } ?: 0
+        runCatching {
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+              readExifRotationDegrees(ExifInterface(stream))
+            } ?: 0
+          }
+          .getOrDefault(0)
 
       rotateBitmapIfNeeded(decoded, rotationDegrees)
     }
@@ -129,10 +149,15 @@ class OfflineImageAnalyzer {
       if (boundsOptions.outWidth <= 0 || boundsOptions.outHeight <= 0) return@withContext null
 
       val sampleSize = calculateInSampleSize(boundsOptions.outWidth, boundsOptions.outHeight, maxDimension)
-      val decodeOptions = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+      val decodeOptions =
+        BitmapFactory.Options().apply {
+          inSampleSize = sampleSize
+          inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
       val decoded = BitmapFactory.decodeFile(file.absolutePath, decodeOptions) ?: return@withContext null
 
-      val rotationDegrees = readExifRotationDegrees(ExifInterface(file.absolutePath))
+      val rotationDegrees =
+        runCatching { readExifRotationDegrees(ExifInterface(file.absolutePath)) }.getOrDefault(0)
       rotateBitmapIfNeeded(decoded, rotationDegrees)
     }
 

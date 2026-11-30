@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -50,11 +51,14 @@ import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -80,6 +84,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -96,6 +101,8 @@ import kotlinx.coroutines.delay
 fun CameraScanScreen(
   sessionPhotos: List<SessionPhoto>,
   isAnalyzing: Boolean,
+  errorMessage: String? = null,
+  onClearError: () -> Unit = {},
   onBack: () -> Unit,
   onCapturedFile: (File) -> Unit,
   onRemovePhoto: (String) -> Unit,
@@ -106,6 +113,7 @@ fun CameraScanScreen(
 
   val context = LocalContext.current
   val lifecycleOwner = LocalLifecycleOwner.current
+  val snackbarHostState = remember { SnackbarHostState() }
 
   var torchEnabled by remember { mutableStateOf(false) }
   var hasFlashUnit by remember { mutableStateOf(false) }
@@ -125,6 +133,13 @@ fun CameraScanScreen(
     ) { uris ->
       if (uris.isNotEmpty()) onPickGalleryImages(uris)
     }
+
+  LaunchedEffect(errorMessage) {
+    errorMessage?.let { msg ->
+      snackbarHostState.showSnackbar(msg)
+      onClearError()
+    }
+  }
 
   LaunchedEffect(focusPoint) {
     if (focusPoint != null) {
@@ -404,7 +419,7 @@ fun CameraScanScreen(
 
       Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
         // Left: Gallery Multi-Select
@@ -420,7 +435,10 @@ fun CameraScanScreen(
               containerColor = Color.White.copy(alpha = 0.18f),
               contentColor = Color.White,
             ),
-          modifier = Modifier.size(52.dp).testTag("camera_gallery_button"),
+          modifier =
+            Modifier.size(52.dp)
+              .minimumInteractiveComponentSize()
+              .testTag("camera_gallery_button"),
         ) {
           Icon(
             imageVector = Icons.Rounded.PhotoLibrary,
@@ -486,8 +504,12 @@ fun CameraScanScreen(
               disabledContainerColor = Color.White.copy(alpha = 0.14f),
               disabledContentColor = Color.White.copy(alpha = 0.45f),
             ),
-          contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-          modifier = Modifier.height(52.dp).testTag("analyze_photos_button"),
+          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+          modifier =
+            Modifier.weight(1f)
+              .heightIn(min = 52.dp)
+              .minimumInteractiveComponentSize()
+              .testTag("analyze_photos_button"),
         ) {
           if (isAnalyzing) {
             CircularProgressIndicator(
@@ -506,7 +528,45 @@ fun CameraScanScreen(
               text = "Analyze Photos (${sessionPhotos.size})",
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.Bold,
+              textAlign = TextAlign.Center,
+              maxLines = 2,
             )
+          }
+        }
+      }
+    }
+
+    SnackbarHost(
+      hostState = snackbarHostState,
+      modifier =
+        Modifier.align(Alignment.TopCenter)
+          .statusBarsPadding()
+          .padding(top = 64.dp, start = 16.dp, end = 16.dp),
+    )
+
+    if (isAnalyzing) {
+      Surface(
+        color = Color.Black.copy(alpha = 0.52f),
+        modifier = Modifier.fillMaxSize(),
+      ) {
+        Box(contentAlignment = Alignment.Center) {
+          Card(shape = MaterialTheme.shapes.large) {
+            Column(
+              modifier = Modifier.padding(24.dp),
+              horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+              CircularProgressIndicator()
+              Spacer(modifier = Modifier.height(14.dp))
+              Text(
+                text = "Analyzing ${sessionPhotos.size} photo(s)...",
+                style = MaterialTheme.typography.titleMedium,
+              )
+              Text(
+                text = "Running offline OCR & barcode scan",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
           }
         }
       }
