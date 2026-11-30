@@ -17,11 +17,15 @@ android {
     minSdk = 26
     targetSdk = 36
     val dynamicVersionCode =
-      project.findProperty("versionCode")?.toString()?.toIntOrNull()
+      project.findProperty("appVersionCode")?.toString()?.toIntOrNull()
+        ?: System.getenv("APP_VERSION_CODE")?.toIntOrNull()
+        ?: project.findProperty("versionCode")?.toString()?.toIntOrNull()
         ?: System.getenv("VERSION_CODE")?.toIntOrNull()
         ?: 1
     val dynamicVersionName =
-      project.findProperty("versionName")?.toString()
+      project.findProperty("appVersionName")?.toString()
+        ?: System.getenv("APP_VERSION_NAME")
+        ?: project.findProperty("versionName")?.toString()
         ?: System.getenv("VERSION_NAME")
         ?: "1.0.0"
     versionCode = dynamicVersionCode
