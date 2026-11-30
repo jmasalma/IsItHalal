@@ -33,12 +33,12 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Search
@@ -463,7 +463,7 @@ fun HomeScreen(
                 modifier = Modifier.testTag("browse_database_button"),
               ) {
                 Icon(
-                  imageVector = Icons.Rounded.MenuBook,
+                  imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                   contentDescription = null,
                   modifier = Modifier.size(16.dp),
                 )

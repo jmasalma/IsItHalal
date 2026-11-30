@@ -95,6 +95,24 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=IsItHalal,O=IsItHalal,C=CA"
         fi
+
+        # app/build.gradle.kts signingConfigs.release expects keyAlias = "upload".
+        # If the decoded keystore uses another alias (e.g. secrets.ALIAS), alias it to 'upload' on the runner copy.
+        if ! keytool -list -keystore my-upload-key.jks -storepass "${STORE_PASSWORD}" -alias upload >/dev/null 2>&1; then
+          SRC_ALIAS="${KEY_ALIAS}"
+          if [ -z "$SRC_ALIAS" ] || ! keytool -list -keystore my-upload-key.jks -storepass "${STORE_PASSWORD}" -alias "$SRC_ALIAS" >/dev/null 2>&1; then
+            SRC_ALIAS=$(keytool -list -keystore my-upload-key.jks -storepass "${STORE_PASSWORD}" 2>/dev/null | awk -F',' '/PrivateKeyEntry|SecretKeyEntry/{print $1; exit}')
+          fi
+          if [ -n "$SRC_ALIAS" ] && [ "$SRC_ALIAS" != "upload" ]; then
+            echo "Mapping keystore alias to 'upload' for Gradle release signing..."
+            keytool -changealias \
+              -keystore my-upload-key.jks \
+              -storepass "${STORE_PASSWORD}" \
+              -alias "$SRC_ALIAS" \
+              -destalias "upload" \
+              -keypass "${KEY_PASSWORD}"
+          fi
+        fi
       env:
         SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
