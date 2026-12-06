@@ -169,7 +169,7 @@ jobs:
 
         {
           echo "### IsItHalal Release Build"
-          echo "- **Application ID:** \`com.jmasalma.isithalal\`"
+          echo "- **Application ID:** \`com.masalma.isithalal\`"
           echo "- **Version Name:** \`${{ steps.get_tag.outputs.clean_version }}\`"
           echo "- **Version Code:** \`${{ github.run_number }}\`"
           echo ""
